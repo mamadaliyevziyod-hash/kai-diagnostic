@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* KAI light design system — deep blue + electric blue on white/near-white canvas */
+    --canvas: #FAFAFB;
+    --surface: #FFFFFF;
+    --surface-alt: #F3F5F9;
+    --ink: #0B1220;
+    --ink-soft: #4B5468;
+    --ink-faint: #8A93A3;
+    --line: #E7E9EE;
+    --line-soft: #F0F1F5;
+
+    --deep-blue: #0E3374;
+    --deep-blue-soft: #E7EAF3;
+    --electric: #2451FF;
+    --electric-soft: #EAEFFF;
+    --success: #17936B;
+    --success-soft: #E5F5EF;
+    --warning: #E8792E;
+    --warning-soft: #FBEBDE;
+    --danger: #E5484D;
+    --danger-soft: #FCE7E8;
+
+    /* shadcn mappings — pointed at the tokens above so ui/ components inherit the KAI look */
+    --background: var(--canvas);
+    --foreground: var(--ink);
+    --card: var(--surface);
+    --card-foreground: var(--ink);
+    --popover: var(--surface);
+    --popover-foreground: var(--ink);
+    --primary: var(--deep-blue);
+    --primary-foreground: #FFFFFF;
+    --secondary: var(--surface-alt);
+    --secondary-foreground: var(--ink);
+    --muted: var(--surface-alt);
+    --muted-foreground: var(--ink-soft);
+    --accent: var(--electric);
+    --accent-foreground: #FFFFFF;
+    --destructive: var(--danger);
+    --destructive-foreground: #FFFFFF;
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--electric);
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  ::selection {
+    background: var(--electric);
+    color: white;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; }
+  .font-body { font-family: 'Public Sans', ui-sans-serif, system-ui, sans-serif; }
+  .font-mono-data { font-family: 'JetBrains Mono', ui-monospace, monospace; font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
+}
